@@ -30,10 +30,10 @@ if (studentData && studentData.grades && studentData.average !== undefined) {
   studentAverage.textContent = media;
   
   if (studentData.average >= 7.0) {
-    studentStatus.textContent = "Status: APROVADO 🎉";
+    studentStatus.textContent = "Status: APROVADO ✔️";
     studentStatus.style.color = "green";
   } else if (studentData.average >= 5.0) {
-    studentStatus.textContent = "Status: RECUPERAÇÃO ⚠️";
+    studentStatus.textContent = "Status: RECUPERAÇÃO 💄";
     studentStatus.style.color = "orange";
   } else {
     studentStatus.textContent = "Status: REPROVADO ❌";
