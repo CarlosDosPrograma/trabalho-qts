@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>QTS - Testes de Criptografia e Autenticação</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <main class="container">
+
+    <!-- CABEÇALHO -->
+    <header class="hero">
+      <h1>Testes de Criptografia e Autenticação</h1>
+
+      <p>
+        Exemplo prático para estudo de:
+        criptografia, hash, salt, autenticação,
+        sessão e controle de acesso.
+      </p>
+    </header>
+
+    <!-- FORMULÁRIO -->
+    <section class="panel">
+
+      <h2>Cadastro e Login</h2>
+
+      <div class="grid">
+
+        <!-- USUÁRIO -->
+        <div class="field">
+          <label for="username">Usuário</label>
+
+          <input
+            type="text"
+            id="username"
+            placeholder="Digite o usuário"
+          />
+        </div>
+
+        <!-- SENHA -->
+        <div class="field">
+          <label for="password">Senha</label>
+
+          <input
+            type="password"
+            id="password"
+            placeholder="Digite a senha"
+          />
+        </div>
+
+      </div>
+
+      <div class="grid">
+
+        <!-- MODO DE CRIPTOGRAFIA -->
+        <div class="field">
+          <label for="mode">Modo de armazenamento</label>
+
+          <select id="mode">
+
+            <option value="plain">
+              Texto puro (inseguro)
+            </option>
+
+            <option value="sha256">
+              SHA-256 sem salt
+            </option>
+
+            <option value="pbkdf2">
+              PBKDF2 com salt
+            </option>
+
+          </select>
+        </div>
+
+        <!-- PERFIL -->
+        <div class="field">
+          <label for="role">Perfil</label>
+
+          <select id="role">
+
+            <option value="admin">
+              Admin
+            </option>
+
+            <option value="professor">
+              Professor
+            </option>
+
+            <option value="aluno">
+              Aluno
+            </option>
+
+          </select>
+        </div>
+
+      </div>
+
+      <!-- BOTÕES -->
+      <div class="actions">
+
+        <button id="registerBtn">
+          Cadastrar
+        </button>
+
+        <button id="loginBtn" class="secondary">
+          Fazer Login
+        </button>
+
+        <button id="clearBtn" class="danger">
+          Limpar Usuários
+        </button>
+
+      </div>
+
+      <!-- MENSAGEM -->
+      <div id="message" class="message"></div>
+
+    </section>
+
+    <!-- TABELA -->
+    <section class="panel">
+
+      <h2>Banco de Usuários Simulado</h2>
+
+      <p class="hint">
+        Esta tabela mostra como os dados são armazenados
+        em cada estratégia de criptografia.
+      </p>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Usuário</th>
+              <th>Perfil</th>
+              <th>Modo</th>
+              <th>Salt</th>
+              <th>Valor Armazenado</th>
+            </tr>
+          </thead>
+
+          <tbody id="usersTableBody">
+
+            <tr>
+              <td colspan="5" class="empty">
+                Nenhum usuário cadastrado.
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- ÁREA PROTEGIDA -->
+    <section class="panel">
+
+      <h2>Área Protegida</h2>
+
+      <p id="sessionInfo">
+        Nenhum usuário logado.
+      </p>
+
+      <div class="actions">
+
+        <button id="adminAreaBtn">
+          Painel Admin
+        </button>
+
+        <button id="teacherAreaBtn">
+          Área Professor
+        </button>
+
+        <button id="studentAreaBtn">
+          Área Aluno
+        </button>
+
+        <button id="logoutBtn" class="danger">
+          Logout
+        </button>
+
+      </div>
+
+      <div id="protectedResult" class="message"></div>
+
+    </section>
+
+    <!-- ÁREA DIDÁTICA -->
+    <section class="panel">
+
+      <h2>Análise Didática</h2>
+
+      <div class="analysis-grid">
+
+        <!-- TEXTO PURO -->
+        <article class="card bad">
+
+          <h3>Texto Puro</h3>
+
+          <ul>
+            <li>Senha armazenada sem proteção.</li>
+            <li>Altamente inseguro.</li>
+            <li>Vazamento compromete tudo.</li>
+          </ul>
+
+        </article>
+
+        <!-- SHA256 -->
+        <article class="card warning">
+
+          <h3>SHA-256 sem Salt</h3>
+
+          <ul>
+            <li>Não armazena texto puro.</li>
+            <li>Mesma senha gera mesmo hash.</li>
+            <li>Vulnerável a ataques de dicionário.</li>
+          </ul>
+
+        </article>
+
+        <!-- PBKDF2 -->
+        <article class="card good">
+
+          <h3>PBKDF2 com Salt</h3>
+
+          <ul>
+            <li>Utiliza salt aleatório.</li>
+            <li>Hashes diferentes para mesma senha.</li>
+            <li>Mais seguro contra ataques.</li>
+          </ul>
+
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
