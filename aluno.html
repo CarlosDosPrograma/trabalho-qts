@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QTS - Área do Aluno</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>Área Exclusiva: Aluno</h1>
+      <p>Acompanhamento de notas e boletim escolar.</p>
+    </header>
+
+    <section class="panel">
+      <h2 id="welcomeStudent">Bem-vindo(a)</h2>
+      
+      <div class="analysis-grid" style="margin-top: 20px;">
+        <article class="card good" id="gradeCard" style="display: none;">
+          <h3>Suas Notas</h3>
+          <ul id="gradesList" style="font-size: 1.1em; line-height: 1.8;">
+            <!-- Notas aparecerão aqui -->
+          </ul>
+          <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ccc;">
+          <h3 style="margin:0;">Média Final: <span id="studentAverage"></span></h3>
+          <p id="studentStatus" style="font-weight: bold; margin-top: 10px;"></p>
+        </article>
+
+        <article class="card warning" id="noGradeCard" style="display: block;">
+          <h3>Aguardando Notas</h3>
+          <p>O professor ainda não lançou as suas notas no sistema.</p>
+        </article>
+      </div>
+
+      <div class="actions" style="margin-top: 30px;">
+        <button id="backBtn" class="secondary">Voltar para o Início</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/aluno.js"></script>
+</body>
+</html>

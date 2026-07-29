@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QTS - Área do Professor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>Área Exclusiva: Professor</h1>
+      <p>Gerenciamento de notas dos alunos cadastrados.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Alunos Cadastrados</h2>
+      <p class="hint">Selecione um aluno e atribua uma nota.</p>
+      
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Usuário</th>
+              <th>Nota Atual</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody">
+            <tr>
+              <td colspan="3" class="empty">Carregando alunos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div id="gradeFormContainer" style="display: none; margin-top: 20px;">
+        <h3>Lançar Notas para: <span id="selectedStudentName"></span></h3>
+        
+        <div class="grid" style="margin-top: 10px;">
+          <div class="field">
+            <label for="gradeInput1">Nota 1</label>
+            <input type="number" id="gradeInput1" min="0" max="10" step="0.1" placeholder="Ex: 8.5" />
+          </div>
+          <div class="field">
+            <label for="gradeInput2">Nota 2</label>
+            <input type="number" id="gradeInput2" min="0" max="10" step="0.1" placeholder="Ex: 7.0" />
+          </div>
+          <div class="field">
+            <label for="gradeInput3">Nota 3</label>
+            <input type="number" id="gradeInput3" min="0" max="10" step="0.1" placeholder="Ex: 9.0" />
+          </div>
+          <div class="field">
+            <label for="gradeInput4">Nota 4</label>
+            <input type="number" id="gradeInput4" min="0" max="10" step="0.1" placeholder="Ex: 6.5" />
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top: 15px;">
+          <button id="saveGradeBtn">Salvar Notas</button>
+          <button id="cancelGradeBtn" class="secondary">Cancelar</button>
+        </div>
+        <div id="teacherMessage" class="message"></div>
+      </div>
+
+      <div class="actions" style="margin-top: 30px;">
+        <button id="backBtn" class="secondary">Voltar para o Início</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/function.js"></script>
+</body>
+</html>
