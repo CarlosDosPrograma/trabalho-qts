@@ -25,7 +25,7 @@
     </header>
 
     <!-- FORMULÁRIO -->
-    <section class="panel">
+    <section id="panelCustom" class="panel">
 
       <h2>Cadastro e Login</h2>
 
@@ -96,6 +96,10 @@
               Aluno
             </option>
 
+            <option value="coordenador">
+              Coordenador
+            </option>
+
           </select>
         </div>
 
@@ -124,7 +128,7 @@
     </section>
 
     <!-- TABELA -->
-    <section class="panel">
+    <section id="panelCustom" class="panel">
 
       <h2>Banco de Usuários Simulado</h2>
 
@@ -186,6 +190,10 @@
           Área Aluno
         </button>
 
+        <button id="coordenadorAreaBtn">
+          Área Coordenador
+        </button>
+
         <button id="logoutBtn" class="danger">
           Logout
         </button>
@@ -193,6 +201,162 @@
       </div>
 
       <div id="protectedResult" class="message"></div>
+
+
+      <!--Checar notas-->
+     
+        <div id="resultRoleAluno" class="field hidden">
+          <label for="selectSubjectAluno">Deseja ver a média de qual matéria?</label>
+          <select id="selectSubjectAluno">
+            <option value="matematica">
+              Matemática
+            </option>
+            <option value="historia">
+              História
+            </option>
+            <option value="geografia">
+              Geografia
+            </option>
+            <option value="portugues">
+              Portugues
+            </option>
+
+          </select>
+        
+          <button id="showGradeBtn">
+          Ver Média
+          </button>
+          <div id="protectedResult" class="message"></div>
+        </div>
+
+      <!--Lançar Notas-->
+      <div id="resultRoleProfessor" class="hidden|">
+      
+        <div class="field">
+
+          <label for="gradeAluno">Essa nota é de(a):</label>
+          <select id="gradeAluno">
+          </select>
+
+        </div> 
+
+        <div class="field">
+
+          <label for="subjectAluno">Essa nota é de qual Matéria?:</label>
+
+          <select id="subjectAluno">
+
+            <option value="matematica">
+              Matemática
+            </option>
+            <option value="historia">
+              História
+            </option>
+            <option value="geografia">
+              Geografia
+            </option>
+            <option value="portugues">
+              Portugues
+            </option>
+
+          </select>
+
+        </div> 
+
+        <div class="grid">
+
+          <div class="field">
+           <label for="n1">Notas</label>
+           <input
+            type="text"
+            id="n1"
+            placeholder="Digite a primeira nota"
+           />
+          </div> 
+
+          <div class="field">
+           <label for="n2">Notas</label>
+           <input
+            type="text"
+            id="n2"
+            placeholder="Digite a segunda nota"
+           />
+          </div> 
+
+          <div class="field">
+           <label for="n3">Notas</label>
+           <input
+            type="text"
+            id="n3"
+            placeholder="Digite a terceira nota"
+           />
+          </div> 
+
+          <div class="field">
+           <label for="n4">Notas</label>
+           <input
+            type="text"
+            id="n4"
+            placeholder="Digite a quarta nota"
+           />
+          </div> 
+          
+          <button id="gradeBtn">
+            Lançar Notas
+          </button>
+
+          <div id="message" class="message"></div>
+
+        </div>
+
+        <!--Relatório-->
+        <div class="grid reportCustom">
+
+          <div class="field">
+           <label for="reportDate">Data</label>
+           <input
+            type="text"
+            id="reportDate"
+            placeholder="Digite a data, Formato: 11/02/2025"
+           />
+          </div> 
+
+          <div class="field">
+           <label for="reportTitle">Tema</label>
+           <input
+            type="text"
+            id="reportTitle"
+            placeholder="Digite a Pauta do relatório"
+           />
+          </div> 
+
+          <div class="field">
+           <label for="reportText">Digite o relatório:</label>
+           <input
+            type="text"
+            id="reportText"
+            placeholder="Digite aqui"
+           />
+          </div> 
+          
+        </div>
+        <button id="reportBtn">
+            Lançar Relatório
+          </button>
+
+        <div id="sho"></div>
+      </div>
+
+      <!--Relatórios Acadêmicos (Coordenador)-->
+      <div id="resultRoleCoordenador" class="field hidden">
+          <label>Relatórios Acadêmicos</label>
+         
+        
+          <button id="showReportBtn">
+          Buscar Relatórios
+          </button>
+          <div id="protectedResult" class="message"></div>
+        </div>
 
     </section>
 
